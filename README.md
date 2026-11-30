@@ -146,6 +146,7 @@ Run the results outside this image: a PyInstaller binary built here runs on a pl
 - **uv** - Python package and project manager; `UV_PYTHON_PREFERENCE=only-system` makes it use the image Python
 - **gcc**, **python3.12-devel** - build of C extensions
 - **binutils** - `objdump`, required by PyInstaller
+- **git** - git repositories tool
 - **tar**, **gzip**, **curl** - archive and HTTP/S transfer tools
 - **bash** - Shell environment
 The versions are located within the image environment.
@@ -193,6 +194,7 @@ Run the results outside this image: a PyInstaller binary built here runs on a pl
 - **uv** - Python package and project manager; `UV_PYTHON_PREFERENCE=only-system` makes it use the image Python
 - **gcc**, **python3.14-devel** - build of C extensions
 - **binutils** - `objdump`, required by PyInstaller
+- **git** - git repositories tool
 - **tar**, **gzip**, **curl** - archive and HTTP/S transfer tools
 - **bash** - Shell environment
 The versions are located within the image environment.
@@ -214,7 +216,7 @@ Where:
 - `BUILD_NUMBER` - Sequential build number (3-digit format);
     a build change means correcting the metafiles, descriptions, scripts and so on
 
-**Example:** `p8-v1-b001` (Python 3.14.8), the latest build of the release: `p8-v1`
+**Example:** `p10-v2-b001` (Python 3.14.10), the latest build of the release: `p10-v2`
 
 Tool versions are determined at build time and may vary between tags. Check the specific tag for exact versions.
 
