@@ -24,7 +24,7 @@ ENV UV_PYTHON_PREFERENCE=only-system
 ARG VENDOR="Asseco Poland S.A."
 ARG SOURCE_URL="https://github.com/asseco-tech/docker-boxes"
 ARG DESC_P1="The Python build container for applications and PyInstaller binaries running on Red Hat UBI 8 (glibc 2.28)."
-ARG DESC_P2="The following tools are included: python ${PYTHON_VERSION}.${PYTHON_PATCH}, pip ${PIP_VERSION}, uv ${UV_VERSION}, gcc, binutils, bash ${BASH_VERSION}, curl, tar, gzip."
+ARG DESC_P2="The following tools are included: python ${PYTHON_VERSION}.${PYTHON_PATCH}, pip ${PIP_VERSION}, uv ${UV_VERSION}, gcc, binutils, git, bash ${BASH_VERSION}, curl, tar, gzip."
 ARG DESC_P3="The image is based on Red Hat UBI 8."
 
 LABEL vendor="${VENDOR}" \
@@ -42,11 +42,12 @@ WORKDIR /tmp
 #   python3.12-pip: bootstrap pip, upgraded below to the pinned version
 #   gcc: C compiler for C extensions
 #   binutils: objdump, required by PyInstaller
+#   git-core: git, e.g. for dependencies from git repositories
 RUN dnf update -y \
     && dnf install -y python${PYTHON_VERSION}-${PYTHON_VERSION}.${PYTHON_PATCH} \
                       python${PYTHON_VERSION}-devel-${PYTHON_VERSION}.${PYTHON_PATCH} \
                       python${PYTHON_VERSION}-pip \
-                      gcc binutils tar gzip \
+                      gcc binutils git-core tar gzip \
     && dnf clean all \
     # platform-python 3.6 libs has vulnerabilities
     && rm -rf /usr/lib/python3.6 /usr/lib64/python3.6 \
