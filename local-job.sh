@@ -8,6 +8,7 @@ IMAGE_DIRS=(
   'kdevbox9'
   'kubebox9'
   'ocpbox9'
+  'python-dev-312'
   'python-dev-314'
 )
 

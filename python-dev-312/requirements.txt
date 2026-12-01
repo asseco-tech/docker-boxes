@@ -1,0 +1,6 @@
+# Python build tools installed into the image with: pip install --require-hashes
+# SHA256 of the wheels, see https://pypi.org/project/<name>/<version>/#files
+pip==26.3 \
+    --hash=sha256:f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13
+uv==0.13.10 \
+    --hash=sha256:7cc9c41b43d583e34c781fd3446405b06e9c5fa2db468ce2a534d353db6429e5
