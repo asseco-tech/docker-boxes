@@ -33,6 +33,10 @@ Work on the `dev` branch (or `feature/*`); `master` receives changes only via a 
 ## What's Changed
 * <pull request title> in https://github.com/asseco-tech/docker-boxes/pull/<number>
 
+## Image changes:
+### <image name>
+* <change, e.g. new image, base image, tool version: old -> new, added/removed tool>
+
 ## New image tags:
 * ghcr.io/asseco-tech/<image name>:<IMAGE_LATEST_TAG>
 
@@ -40,4 +44,6 @@ Work on the `dev` branch (or `feature/*`); `master` receives changes only via a 
 ```
 
    - `What's Changed` lists the pull requests merged into `master` since the previous release
+   - `Image changes` describes, for each image changed since the previous release, what changed in it
+     (based on `git diff <previous release tag>..master -- <image dir>`), with old and new tool versions
    - `New image tags` lists only the images changed since the previous release, with the `IMAGE_LATEST_TAG` from their `Makefile`
