@@ -20,11 +20,20 @@ unless the current tag has not been published yet (the tag is not yet on `master
 # Release
 Work on the `dev` branch (or `feature/*`); `master` receives changes only via a merge.
 
+Requirement: the GitHub CLI `gh`, logged in with `gh auth login` (token scopes `repo` and `workflow`).
+Check it with `gh auth status`; on Windows install it with `winget install --id GitHub.cli -e`.
+
 1. Merge `dev` into `master` with a pull request `dev` -> `master`,
-   titled with a short summary of the changes and described with a bullet list of them.
-2. Publish the images: run the image workflows manually (`workflow_dispatch`, `PUSH_ENABLED=true`) on `master`,
-   only for the images changed since the previous release.
+   titled with a short summary of the changes and described with a bullet list of them:
+   `gh pr create --base master --head dev --title "<title>" --body "<description>"`, then `gh pr merge <number> --merge`.
+2. Publish the images before creating the release: run the image workflows on `master`,
+   only for the images changed since the previous release:
+   `gh workflow run <image dir>-job.yaml --ref master -f PUSH_ENABLED=true`.
+   Wait until the runs succeed (`gh run watch <run id> --exit-status`)
+   and check that the new tags exist in the registry (`docker manifest inspect ghcr.io/asseco-tech/<image name>:<IMAGE_LATEST_TAG>`).
+   Do not create the release if any of the runs fails.
 3. Create a GitHub release on `master`:
+   `gh release create <tag> --target master --title "<title>" --notes "<description>" --latest`
    - tag: `d-YYYY-MM-DD` (the release date), e.g. `d-2026-12-01`
    - title: `Release at YYYY-MM-DD`, e.g. `Release at 2026-12-01`
    - description:
