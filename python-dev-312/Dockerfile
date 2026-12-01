@@ -15,8 +15,8 @@ ENV PYTHON_VERSION=${PYTHON_VERSION} \
 # Note: Versions and SHA256 of pip and uv are pinned in requirements.txt
 # https://pypi.org/project/pip/
 # https://pypi.org/project/uv/
-ENV PIP_VERSION="26.2.1" \
-    UV_VERSION="0.13.1"
+ENV PIP_VERSION="26.3" \
+    UV_VERSION="0.13.10"
 
 # uv uses the Python of the image instead of downloading its own
 ENV UV_PYTHON_PREFERENCE=only-system
